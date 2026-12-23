@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;overflow:hidden;user-select:none;touch-action:none;color:#edf9f7}
+main{--mint:#baf4e5;--tone:var(--mint);--size:min(64vh,84vw,810px);position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,#0d191b 0,transparent 58%)}
+.alert{--tone:#ff5252}
+header,footer{position:absolute;left:4.6vw;right:4.6vw;display:flex;align-items:center;justify-content:space-between;z-index:3;opacity:var(--quiet,1);transition:opacity .4s}
+header{top:5vh}
+footer{bottom:4.6vh}
+footer:hover,footer:focus-within{opacity:1}
+strong,span{display:flex;align-items:center;text-transform:uppercase}
+strong{font-size:15px;letter-spacing:.49em;font-weight:500;gap:17px}
+svg{fill:none;stroke:currentColor;stroke-width:1}
+strong svg{width:32px;color:var(--mint)}
+span{font-size:10px;letter-spacing:.24em;gap:12px;color:var(--tone)}
+i{height:6px;width:6px;border-radius:50%;background:currentColor;box-shadow:0 0 11px currentColor}
+section{position:absolute;top:47%;left:50%;width:var(--size);height:var(--size);transform:translate(-50%,-50%);pointer-events:none;container-type:inline-size}
+canvas{position:absolute;width:116%;height:116%;top:-8%;left:-8%}
+section:before{content:"";position:absolute;inset:-22%;background:radial-gradient(circle,transparent 27%,color-mix(in srgb,var(--tone) 6%,transparent) 37%,transparent 53%)}
+.dial{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#07090bf5 9%,#07090bc9 25%,transparent 52%)}
+.dial svg{width:100%;position:absolute;color:var(--tone);stroke-width:.8}
+#tip{transform-origin:250px 250px;fill:currentColor;filter:drop-shadow(0 0 4px currentColor)}
+#arc{stroke-width:1.55;filter:drop-shadow(0 0 3px currentColor)}
+.reading{text-align:center;text-transform:uppercase;letter-spacing:.3em;font-size:clamp(9px,1.95cqw,15px);color:var(--tone);z-index:1}
+.reading div{font-variant-numeric:tabular-nums;font-weight:200;font-family:"Segoe UI Light","Segoe UI",Arial,sans-serif;letter-spacing:-.055em;font-size:14.4cqw;color:#f1fffb;line-height:1.25;margin-bottom:1.6cqw}
+b{font-weight:inherit}
+em{font-size:.46em;font-style:normal;margin-left:.16em;color:var(--tone)}
+.alert .reading div{text-shadow:-2px 0 #ff525288,2px 0 #25d6ea77}
+p{position:absolute;top:105%;width:94vw;left:50%;transform:translateX(-50%);text-align:center;margin:0;font-size:clamp(14px,1.85vh,20px);color:#bfcece;letter-spacing:.022em;animation:show .55s}
+.alert p{color:var(--tone)}
+small{font-size:12px;letter-spacing:.06em;color:#819092}
+button{color:#acbdbc;background:transparent;border:1px solid #ffffff20;border-radius:50%;width:46px;height:46px;cursor:pointer;display:grid;place-items:center;transition:.3s}
+button:hover{color:var(--mint);border-color:#baf4e580;background:#baf4e50a}
+button svg{width:21px;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.end :is(header,footer,.dial,p,section:before){opacity:0;animation:none;visibility:hidden;transition:opacity .7s,visibility .7s}
+:is(.success,.empty) :is(header,footer,section){display:none}
+.success,.empty{background:#07090b}
+article{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:35px;font-weight:300;font-size:clamp(18px,3vw,38px);letter-spacing:.055em;color:var(--mint);animation:fade 4.1s both}
+article button{width:auto;border:none;border-radius:0;font-size:13px;letter-spacing:.08em}
+.blank,.blank:hover{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:none}
+@keyframes show{from{opacity:0}}
+@keyframes fade{0%,100%{opacity:0}25%,72%{opacity:1}}
+@media(max-width:600px){strong{font-size:12px;gap:9px;letter-spacing:.32em}strong svg{width:26px}span{font-size:9px;letter-spacing:.14em;gap:7px}small{font-size:11px;text-align:center;max-width:48vw}p{top:112%;line-height:1.65;max-width:82vw}header,footer{left:6vw;right:6vw}main{--size:min(61vh,93vw)}}
+@media(max-height:500px){small{display:none}header{top:3vh}footer{bottom:3vh}p{top:106%;width:65vw}main{--size:min(61vh,75vw)}}

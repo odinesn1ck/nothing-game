@@ -1,0 +1,15 @@
+*.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.secrets.json
+secrets.local.*
+/node_modules/
+/dist/
+/.cache/
+*.local
+*.log
+/secrets/
+/credentials.json
