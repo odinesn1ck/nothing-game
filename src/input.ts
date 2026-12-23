@@ -36,7 +36,7 @@ export function install(state: GameState) {
     } catch { context = undefined }
   }
   const pointer = (event: PointerEvent | TouchEvent) => {
-    if (ignored(event.target) || state.done || disposed) { hasPointer=false; return }
+    if (state.done || disposed || (event.target instanceof Element && event.target.closest('button:not(.boost)'))) { hasPointer=false; return }
     const touch = 'touches' in event ? event.touches[0] ?? event.changedTouches[0] : undefined
     const clientX = touch?.clientX ?? ('clientX' in event ? event.clientX : 0)
     const clientY = touch?.clientY ?? ('clientY' in event ? event.clientY : 0)
@@ -90,6 +90,13 @@ export function install(state: GameState) {
       }
     },
     toggle,
+    boost() {
+      if (!state.done && !disposed) {
+        state.progress = Math.max(0, state.progress - 5)
+        mark(1)
+        activateAudio()
+      }
+    },
     dispose() {
       if (disposed) return
       disposed = true

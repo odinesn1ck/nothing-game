@@ -4,18 +4,28 @@ import {install} from './input'
 import {orb} from './orb'
 import './style.css'
 
+const replies=['Ускорение успешно замедлило загрузку','Ваш энтузиазм мешает процессу','Пожалуйста, не помогайте','Мы справлялись без вас']
+
 function Game(){
  const [muted,mute]=useState(false)
  const [phase,setPhase]=useState('play')
  const [label,setLabel]=useState('')
  const [alert,warn]=useState(false)
  const canvas=useRef<HTMLCanvasElement>(null)
+ const boost=useRef(()=>{})
  const toggle=useRef(()=>{})
  const replay=()=>location.reload()
  useEffect(()=>{
   const draw=orb(canvas.current!)
   const s={progress:0,activity:0,x:0,y:0,last:performance.now(),muted:false,done:false}
   const input=install(s)
+  let reply=0, replyUntil=0
+  boost.current=()=>{
+   if(s.done) return
+   input.boost()
+   setLabel(replies[reply++ % replies.length])
+   replyUntil=performance.now()+2200
+  }
   toggle.current=()=>{input.toggle();mute(s.muted)}
   const get=(id:string)=>document.getElementById(id)!
   let prev=s.last,finish=0,id=0
@@ -34,7 +44,7 @@ function Game(){
    get('arc').style.strokeDashoffset=String(100-p)
    get('tip').style.transform='rotate('+p*3.6+'deg)'
    get('game').style.setProperty('--quiet',String(Math.max(.12,Math.min(1,1-(idle-7)/10))))
-   setLabel(active?'Обнаружена избыточная активность':idle<3 && s.activity>0?'Ваше участие не требуется':p>85?'Почти ничего':p>60?'Пустота обретает форму':p>32?'Продолжайте в том же духе':'Ничего не происходит. Всё идёт по плану')
+   if(now>=replyUntil) setLabel(active?'Обнаружена избыточная активность':idle<3 && s.activity>0?'Ваше участие не требуется':p>85?'Почти ничего':p>60?'Пустота обретает форму':p>32?'Продолжайте в том же духе':'Ничего не происходит. Всё идёт по плану')
    id=requestAnimationFrame(frame)
   }
   id=requestAnimationFrame(frame)
@@ -54,7 +64,10 @@ function Game(){
     </svg>
     <div className="reading"><div><b id="amount">0,00</b><em>%</em></div>Загрузка пустоты</div>
    </div>
-   <p key={label}>{label}</p>
+   <div className="feedback">
+    <p key={label}>{label}</p>
+    {phase==='play'&&<button className="boost" onClick={()=>boost.current()}>Ускорить загрузку</button>}
+   </div>
   </section>
   <footer>
    <button aria-pressed={!muted} aria-label={muted?'Включить звук':'Выключить звук'} onClick={()=>toggle.current()}>
